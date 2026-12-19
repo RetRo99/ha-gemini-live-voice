@@ -1,4 +1,4 @@
-# Voice Live
+# Gemini Live Voice
 
 A small Home Assistant add-on that connects a Home Assistant Voice PE (running [`voicepe-realtime-firmware`](https://github.com/TristanBrotherton/voicepe-realtime-firmware)) to Gemini Live for native speech-to-speech chat, while keeping Home Assistant in charge of smart-home control.
 
@@ -17,8 +17,8 @@ A small Home Assistant add-on that connects a Home Assistant Voice PE (running [
 ## Install in Home Assistant
 
 1. Open **Settings -> Add-ons -> Add-on Store -> Repositories**.
-2. Add `https://github.com/RetRo99/ha-voice-live`.
-3. Install **Voice Live**.
+2. Add `https://github.com/RetRo99/ha-gemini-live-voice`.
+3. Install **Gemini Live Voice**.
 4. Paste your Gemini API key into `gemini_api_key` and start the add-on.
 
 Note on Gemini API keys: on Gemini 3+ models, the free tier has `0` Google Search grounding quota and Google may use audio for training. Keep `web_search: false` on a free-tier key, or switch to a paid key to enable Search and disable training.

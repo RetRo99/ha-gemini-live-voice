@@ -1,4 +1,4 @@
-# Voice Live Documentation
+# Gemini Live Voice Documentation
 
 Connects a Home Assistant Voice PE running `voicepe-realtime-firmware` to Gemini Live.
 
@@ -21,7 +21,7 @@ Connects a Home Assistant Voice PE running `voicepe-realtime-firmware` to Gemini
 | `port` | `8765` | WebSocket port the Voice PE connects to (`host_network: true`). |
 | `device_token` | `""` | Optional bearer token checked via `Authorization: Bearer <token>` or `?token=<token>`. |
 | `daily_minutes_cap` | `60` | Daily Gemini session cap in minutes (persisted in `/data/usage.json`). |
-| `save_audio` | `false` | Save 16 kHz mic WAVs and transcripts under `/share/assist_recordings/voice_live/`. |
+| `save_audio` | `false` | Save 16 kHz mic WAVs and transcripts under `/share/gemini_live_voice/recordings/`. |
 | `max_recordings` | `500` | Maximum saved recording pairs (`0` disables pruning). |
 | `web_search` | `false` | Enable Gemini Google Search grounding. Requires a paid key on Gemini 3+ models. |
 | `silence_ms` | `500` | Gemini end-of-speech silence window in ms. |
@@ -40,7 +40,7 @@ Connects a Home Assistant Voice PE running `voicepe-realtime-firmware` to Gemini
 ## Speaker ID enrollment
 
 - Say **"learn my voice"** during a conversation, give your first name, and speak for about 15 seconds with nobody else talking.
-- Or place 16 kHz mono 16-bit PCM WAV clips in `/share/voice_live/voices/<Name>/*.wav` and restart the add-on.
+- Or place 16 kHz mono 16-bit PCM WAV clips in `/share/gemini_live_voice/voices/<Name>/*.wav` and restart the add-on.
 
 ## Troubleshooting
 

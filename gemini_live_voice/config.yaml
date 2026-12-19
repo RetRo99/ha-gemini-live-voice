@@ -1,8 +1,8 @@
-name: Voice Live
+name: Gemini Live Voice
 version: "1.0.0"
-slug: voice_live
+slug: gemini_live_voice
 description: Bridge a Home Assistant Voice PE (voicepe-realtime firmware) to Gemini Live.
-url: https://github.com/RetRo99/ha-voice-live
+url: https://github.com/RetRo99/ha-gemini-live-voice
 arch:
   - amd64
   - aarch64

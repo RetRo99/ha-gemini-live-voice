@@ -11,7 +11,7 @@ import wave
 
 import numpy as np
 
-log = logging.getLogger("voice_live")
+log = logging.getLogger("gemini_live_voice")
 
 
 def pcm_to_float(pcm: bytes) -> np.ndarray:

@@ -1,4 +1,4 @@
-"""Voice Live: Home Assistant Voice PE (voicepe-realtime protocol) <-> Gemini Live.
+"""Gemini Live Voice: Home Assistant Voice PE (voicepe-realtime protocol) <-> Gemini Live.
 
 Mic audio in is raw PCM16 mono 16 kHz. Speaker audio out is raw PCM16 mono 24 kHz.
 Both match Gemini Live directly with no resampling.
@@ -21,7 +21,7 @@ from websockets.asyncio.server import serve
 
 import speaker_id
 
-log = logging.getLogger("voice_live")
+log = logging.getLogger("gemini_live_voice")
 
 
 def _load_opts() -> dict:
@@ -33,8 +33,8 @@ def _load_opts() -> dict:
 
 OPTS = _load_opts()
 DATA = pathlib.Path(os.environ.get("DATA_DIR", "/data"))
-REC_DIR = pathlib.Path(os.environ.get("REC_DIR", "/share/assist_recordings/voice_live"))
-VOICES_DIR = pathlib.Path(os.environ.get("VOICES_DIR", "/share/voice_live/voices"))
+REC_DIR = pathlib.Path(os.environ.get("REC_DIR", "/share/gemini_live_voice/recordings"))
+VOICES_DIR = pathlib.Path(os.environ.get("VOICES_DIR", "/share/gemini_live_voice/voices"))
 VOICE_MODEL = os.environ.get("VOICE_MODEL", "/app/voice_model.onnx")
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
 RESCUE_QUIET_S = 3.2  # Gemini transcribes within ~1-2 s (longer with Search); still nothing after this -> local Whisper
@@ -98,7 +98,7 @@ def build_prompt() -> str:
             f"if you seem to hear a different language, it was probably misheard, so answer in {langs[0]}."
         )
     parts = [
-        f"You are {name}, a home voice assistant ({tz_name} time), running on Voice Live with Gemini Live ({model}).",
+        f"You are {name}, a home voice assistant ({tz_name} time), running on Gemini Live Voice with Gemini Live ({model}).",
         f"{lang_rule} Keep normal answers short and spoken (one to three sentences, no lists, no markdown), "
         f"unless explicitly asked for a longer story or detailed explanation.",
         "",
