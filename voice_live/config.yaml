@@ -1,0 +1,77 @@
+name: Voice Live
+version: "1.0.0"
+slug: voice_live
+description: Bridge a Home Assistant Voice PE (voicepe-realtime firmware) to Gemini Live.
+url: https://github.com/RetRo99/ha-voice-live
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+host_network: true
+homeassistant_api: true
+map:
+  - type: share
+    read_only: false
+options:
+  gemini_api_key: ""
+  model: gemini-live-1
+  voice: Aoede
+  assistant_name: Nabu
+  languages: en
+  language: ""
+  custom_vocabulary: ""
+  custom_prompt: ""
+  timezone: UTC
+  weather_entity: ""
+  shopping_list_entity: todo.shopping_list
+  tts_entity: tts.piper
+  port: 8765
+  device_token: ""
+  daily_minutes_cap: 60
+  save_audio: false
+  max_recordings: 500
+  web_search: false
+  silence_ms: 500
+  thinking: MINIMAL
+  speaker_id: true
+  speaker_threshold: 0.35
+  whisper_rescue: true
+  smart_followup: true
+  offline_fallback: true
+  follow_up_ms: 4500
+  proactive_audio: true
+  barge_in: false
+  barge_in_min_rms: 0
+  barge_in_cut_rms: 0
+schema:
+  gemini_api_key: password
+  model: str
+  voice: str?
+  assistant_name: str?
+  languages: str?
+  language: str?
+  custom_vocabulary: str?
+  custom_prompt: str?
+  timezone: str?
+  weather_entity: str?
+  shopping_list_entity: str?
+  tts_entity: str?
+  port: port
+  device_token: password?
+  daily_minutes_cap: int(1,600)
+  save_audio: bool
+  max_recordings: int(0,10000)?
+  web_search: bool?
+  silence_ms: int(200,2000)?
+  thinking: list(MINIMAL|LOW|MEDIUM|HIGH)?
+  speaker_id: bool?
+  speaker_threshold: float(0.1,0.9)?
+  whisper_rescue: bool?
+  smart_followup: bool?
+  offline_fallback: bool?
+  follow_up_ms: int(0,60000)?
+  proactive_audio: bool?
+  barge_in: bool?
+  barge_in_min_rms: int(0,20000)?
+  barge_in_cut_rms: int(0,20000)?
