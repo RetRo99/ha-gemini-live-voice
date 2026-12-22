@@ -68,6 +68,10 @@ Local HA Add-on (Python, host_network: true)
   (gemini-live-1)          (SUPERVISOR_TOKEN)
 ```
 
+## Companion Stremio TV integration
+
+For Android TV / Google TV playback (*"Continue watching"*, *"Play Silicon Valley"*, *"Previous episode"*), pair this add-on with the standalone HACS integration [`ha-stremio`](https://github.com/RetRo99/ha-stremio) (also works with stock Home Assistant Assist without this add-on).
+
 ## License
 
 MIT.
